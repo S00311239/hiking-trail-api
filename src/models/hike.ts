@@ -48,12 +48,32 @@ export interface IHike {
 
 const hikeSchema = new Schema<IHike>(
     {
-        name: { type: String, required: true },
-        location: { type: String, required: true },
-        description: { type: String, required: true },
-        distanceInKm: { type: Number, min: 0, required: true },
-        duration: { type: Number, min: 0, required: true },
-        difficulty: { type: String, required: true, enum: ["easy", "medium", "hard"]},
+        name: { 
+            type: String, 
+            required: true 
+        },
+        location: { 
+            type: String, 
+            required: true 
+        },
+        description: { 
+            type: String, 
+            required: true 
+        },
+        distanceInKm: { 
+            type: Number, 
+            min: 0, 
+            required: true
+        },
+        duration: { 
+            type: Number, 
+            min: 0, 
+            required: true 
+        },
+        difficulty: { 
+            type: String, 
+            required: true, 
+            enum: ["easy", "medium", "hard"]},
     },
     { timestamps: true }
 );
