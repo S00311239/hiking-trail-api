@@ -1,4 +1,3 @@
-
 import { Request, Response } from 'express';
 import { ReviewService } from '../services/reviews';
 
@@ -12,6 +11,8 @@ export class ReviewController {
      *   get:
      *     summary: Get all reviews
      *     description: Retrieve all hiking trail reviews.
+     *     tags:
+     *          - Reviews
      *     responses:
      *       200:
      *         description: List of reviews returned successfully
@@ -39,6 +40,8 @@ export class ReviewController {
      *         schema:
      *           type: string
      *         description: MongoDB ObjectId of the review
+     *     tags:
+     *          - Reviews
      *     responses:
      *       200:
      *         description: Review returned successfully
@@ -47,6 +50,7 @@ export class ReviewController {
      *       500:
      *         description: Server error
      */
+    
     getReviewById = async (req: Request, res: Response): Promise<void> => {
         try {
             const id = Array.isArray(req.params.id)
@@ -78,6 +82,8 @@ export class ReviewController {
      *         application/json:
      *           schema:
      *             $ref: '#/components/schemas/Review'
+     *     tags:
+     *          - Reviews
      *     responses:
      *       201:
      *         description: Review created successfully
@@ -120,6 +126,8 @@ export class ReviewController {
      *         application/json:
      *           schema:
      *             $ref: '#/components/schemas/Review'
+     *     tags:
+     *          - Reviews
      *     responses:
      *       200:
      *         description: Review updated successfully
@@ -161,6 +169,8 @@ export class ReviewController {
      *         schema:
      *           type: string
      *         description: MongoDB ObjectId of the review
+     *     tags:
+     *          - Reviews
      *     responses:
      *       200:
      *         description: Review deleted successfully
