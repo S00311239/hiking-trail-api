@@ -9,6 +9,7 @@ const hikeController = new HikeController();
 router.get('/', hikeController.getHikes);
 router.get('/:id', hikeController.getHikeById);
 router.post('/', validate(createHikeZSchema), hikeController.createHike);
+router.post('/:hikeId/reviews', hikeController.createReview);
 router.put('/:id', validate(updateHikeZSchema), hikeController.updateHike);
 router.delete('/:id', hikeController.deleteHike);
 

@@ -1,6 +1,6 @@
 import { Schema, model } from 'mongoose';
 import { z } from 'zod';  
-
+import { IReview, reviewSchema } from './review';
 
 /**
  * @swagger
@@ -34,6 +34,10 @@ import { z } from 'zod';
  *         duration:
  *           type: number
  *           exclusiveMinimum: 0
+ *         review:
+ *           type: array
+ *           items: 
+ *              $ref: '#/components/schemas/Review'
  */
 
 export interface IHike { 
@@ -42,9 +46,9 @@ export interface IHike {
     description: string,
     distanceInKm: number,
     difficulty: "easy" | "medium" | "hard",
-    duration: number
+    duration: number,
+    reviews: IReview[]
 }
-
 
 const hikeSchema = new Schema<IHike>(
     {
@@ -73,7 +77,13 @@ const hikeSchema = new Schema<IHike>(
         difficulty: { 
             type: String, 
             required: true, 
-            enum: ["easy", "medium", "hard"]},
+            enum: ["easy", "medium", "hard"]
+        },
+        reviews: {
+            type: [reviewSchema],
+            default: []
+        }
+
     },
     { timestamps: true }
 );

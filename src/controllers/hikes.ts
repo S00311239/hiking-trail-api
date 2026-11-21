@@ -186,4 +186,51 @@ export class HikeController {
             res.status(500).json({ message: 'Error deleting hike', error });
         }
     };
+
+/**
+ * @swagger
+ * /hikes/{hikeId}/reviews:
+ *   post:
+ *     summary: Create a review for a hike
+ *     description: Add a review to an existing hike.
+ *     tags:
+ *       - Reviews
+ *     parameters:
+ *       - in: path
+ *         name: hikeId
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: MongoDB ObjectId of the hike
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/Review'
+ *     responses:
+ *       201:
+ *         description: Review created successfully
+ *       404:
+ *         description: Hike not found
+ *       500:
+ *         description: Server error
+ */
+createReview = async (req: Request, res: Response): Promise<void> => {
+    try {
+        const hikeId = String(req.params.hikeId);
+
+        const review = await hikeService.createReview(hikeId, req.body);
+
+        if (!review) {
+            res.status(404).json({ message: 'Hike not found' });
+            return;
+        }
+
+        res.status(201).json(review);
+
+    } catch (error) {
+        res.status(500).json({ message: 'Error creating review', error });
+    }
+};
 }

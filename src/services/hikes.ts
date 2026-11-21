@@ -1,5 +1,6 @@
 import { HikeModel, IHike } from "../models/hike";
 import { HydratedDocument } from 'mongoose';
+import { IReview } from "../models/review";
 
 export class HikeService {
 
@@ -30,4 +31,20 @@ export class HikeService {
        return await HikeModel.findByIdAndDelete(id).lean();
      } 
 
+     // reviews
+      async createReview(hikeId: string, reviewData: IReview): Promise<HydratedDocument<IHike> | null> 
+      {
+
+      const hike = await HikeModel.findById(hikeId);
+
+      if (!hike) {
+          return null;
+      }
+
+      hike.reviews.push(reviewData);
+
+      await hike.save();
+
+      return hike;
+    }
 }
