@@ -109,6 +109,14 @@ Content-Type: application/json
     "comment": "This hike does not exist"
 }
 
+
+// Testing difficulty filtering
+### 
+GET {{baseUrl}}/hikes?difficulty=medium HTTP/1.1
+
+### 
+GET {{baseUrl}}/hikes?difficulty=extreme HTTP/1.1
+
 ### GET ALL HIKES - VERIFY TWO REVIEWS
 GET {{baseUrl}}/hikes HTTP/1.1
 

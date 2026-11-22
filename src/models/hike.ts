@@ -92,7 +92,8 @@ export const HikeModel = model<IHike>('Hike',  hikeSchema);
 
 // add my swagger notation here later
 
-export const createHikeZSchema = z.object({
+export const createHikeZSchema = z.object
+({
     name: z.string().min(1),
     location: z.string().min(1),
     description: z.string().min(1),
@@ -101,12 +102,18 @@ export const createHikeZSchema = z.object({
     duration: z.number().positive()
 })
 
-export const updateHikeZSchema = z.object({
+export const updateHikeZSchema = z.object
+({
     name: z.string().min(1),
     location: z.string().min(1),
     description: z.string().min(1),
     distanceInKm: z.number().positive(),
     difficulty: z.enum(["easy", "medium", "hard"]),
     duration: z.number().positive()
+})
+
+export const difficultyQuerySchema = z.object
+({
+    difficulty: z.enum(["easy", "medium", "hard"]).optional()
 })
 

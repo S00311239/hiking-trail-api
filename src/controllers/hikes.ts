@@ -29,10 +29,15 @@ export class HikeController {
  */
     getHikes = async (req: Request, res: Response): Promise<void> => {
         try {
+
             const difficulty = req.query.difficulty as IHike["difficulty"] | undefined;
+
             const hikes = await hikeService.getAllHikes(difficulty);
+
             res.status(200).json(hikes);
+            
         } catch (error) {
+
             res.status(500).json({ message: 'Error fetching hikes', error });
         }
     };

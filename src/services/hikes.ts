@@ -4,14 +4,16 @@ import { IReview } from "../models/review";
 
 export class HikeService {
 
-     async getAllHikes(difficulty?: IHike["difficulty"]): Promise<IHike[]> {
-        const filter: { difficulty?: IHike["difficulty"] } = {};
+     async getAllHikes(difficulty?: IHike["difficulty"]): Promise<IHike[]> 
+     {
 
-        if (difficulty) {
-            filter.difficulty = difficulty;
-        }
+      const filter: { difficulty?: IHike["difficulty"] } = {};
 
-        return await HikeModel.find(filter).lean<IHike[]>().exec();
+      if (difficulty) {
+          filter.difficulty = difficulty;
+      }
+      
+       return await HikeModel.find(filter).lean<IHike[]>().exec();
       }
 
       async getHikeById(id: string): Promise<IHike | null> {

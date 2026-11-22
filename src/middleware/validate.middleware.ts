@@ -1,23 +1,26 @@
 import { z } from 'zod';
 import { Request, Response, NextFunction } from 'express';
 
-export const validate = (schema: z.ZodObject<any>)   => (
-    req: Request,
-    res: Response,
-    next: NextFunction
-) : void => {
+export const validate = (
+    schema: z.ZodObject<any>,
+    source: 'body' | 'query' = 'body'
+    ) => ( req: Request, res: Response, next: NextFunction) : void => {
 
-    const validation = schema.safeParse(req.body);
+    const data = source == 'body' ? req.body : req.query;
 
-if (!validation.success) {
-    res.status(400).json({
-        message: 'Validation failed',
-        errors: validation.error.issues
-    });
-    return;
+    const validation = schema.safeParse(data);
+
+    if (!validation.success) {
+        res.status(400).json({
+            message: 'Validation failed',
+            errors: validation.error.issues
+        });
+        return;
     }
 
-    req.body = validation.data
+    if (source == 'body'){
+        req.body = validation.data;
+    }
 
     next();
 };
