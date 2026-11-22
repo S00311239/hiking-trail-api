@@ -83,7 +83,7 @@ Content-Type: application/json
 }
 
 ### CREATE SECOND REVIEW FOR SAME HIKE
-POST {{baseUrl}}/hikes:{{newHike}}/reviews HTTP/1.1
+POST {{baseUrl}}/hikes/{{newHike}}/reviews HTTP/1.1
 Content-Type: application/json
 
 {
