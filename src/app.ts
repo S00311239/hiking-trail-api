@@ -3,8 +3,11 @@ import hikeRoutes from './routes/hikes';
 import { logRequest } from "./middleware/logger.middleware";
 import swaggerUi from 'swagger-ui-express';
 import { swaggerSpec } from './config/swagger';
+import cors from 'cors';
 
 const app: Application = express();
+
+app.use(cors({ origin: 'http://localhost:4200'}));
 
 app.use(express.json());
 
