@@ -75,9 +75,9 @@ getHikes = async (req: Request, res: Response): Promise<void> => {
             }
 
             res.status(200).json(hike);
-        } catch (error) {
-            res.status(500).json({ message: 'Error fetching hike', error });
-        }
+            } catch (error) {
+                res.status(500).json({ message: 'Error fetching hike', error });
+            }
     };
 
     /**

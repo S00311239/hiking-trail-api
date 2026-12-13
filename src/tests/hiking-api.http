@@ -23,8 +23,11 @@ GET {{baseUrl}}/hikes HTTP/1.1
 ### GET THE CREATED HIKE
 GET {{baseUrl}}/hikes/{{newHike}} HTTP/1.1
 
-### GET THE CREATED HIKE - failed 
-GET {{baseUrl}}/hikes/000000000000000000000000 HTTP/1.1
+### GET HIKE W/ BAD ID - failed 
+GET {{baseUrl}}/hikes/not-an-id HTTP/1.1
+
+### GET HIKE W/ VALID BUT MISSING ID - failed 
+GET {{baseUrl}}/hikes/507f1f77bcf86cd799439011  HTTP/1.1
 
 ### FILTER HIKES BY DIFFICULTY
 GET {{baseUrl}}/hikes?difficulty=easy HTTP/1.1

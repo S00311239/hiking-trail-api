@@ -117,3 +117,7 @@ export const difficultyQuerySchema = z.object
     difficulty: z.enum(["easy", "medium", "hard"]).optional()
 })
 
+export const hikeParamsSchema = z.object({
+    id: z.string().regex(/^[0-9a-fA-F]{24}$/, 'Invalid ObjectId')
+});
+
