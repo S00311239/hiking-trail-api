@@ -132,12 +132,29 @@ DELETE {{baseUrl}}/hikes/000000000000000000000000 HTTP/1.1
 
 // Auth testing
 
+
 ### Register a user
-POST http://localhost:3000/api/v1/auth/register
+POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-    "name": "Test User",
-    "email": "testuser@example.com",
-    "password": "Password123"
+    "name": "Hike Tester",
+    "email": "hihi@example.com",
+    "password": "ExamplePassword240!"
 }
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "hihi@example.com",
+    "password": "ExamplePassword240!"
+}
+
+### Protected request without token - expect 401
+GET {{baseUrl}}/auth/me
+
+### Protected request with token
+GET {{baseUrl}}/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI2YjFlZWY1ZjQ0NTllNGM5ZjgzM2RkNDYiLCJlbWFpbCI6ImhpaGlAZXhhbXBsZS5jb20iLCJpYXQiOjE3OTcxOTA1ODAsImV4cCI6MTc5NzE5MDcwMH0.Y5eqdHAIbr9KOz3OYpsyTjz3RNRMaxIMlw_ApGXtsTs

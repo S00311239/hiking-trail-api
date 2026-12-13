@@ -13,6 +13,7 @@ export const validate = (
         source === 'query' ? req.query :
         req.params;
 
+        console.log('VALIDATION DATA:', data);
         const validation = schema.safeParse(data);
 
         if (!validation.success) {

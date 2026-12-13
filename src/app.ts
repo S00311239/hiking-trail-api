@@ -9,9 +9,9 @@ import authRoutes from './routes/auth';
 
 const app: Application = express();
 
-app.use(cors({ origin: 'http://localhost:4200'}));
-
 app.use(express.json());
+
+app.use(cors({ origin: 'http://localhost:4200'}));
 
 app.use('/api/v1/auth', authRoutes);
 

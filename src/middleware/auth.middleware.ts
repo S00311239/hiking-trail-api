@@ -23,9 +23,9 @@ export const authenticateJWT = (
     }
     const token = authHeader.split(' ')[1];
     try {
+        req.user = authService.verifyToken(token);
         next();
     } catch {
-        req.user = authService.verifyToken(token);
         next(new UnauthorizedError('Invalid or expired token'));
     }
 };
