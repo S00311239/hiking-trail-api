@@ -128,3 +128,16 @@ DELETE {{baseUrl}}/hikes/{{newHike}} HTTP/1.1
 
 ### DELETE A NONEXISTENT HIKE (EXPECTED 404)
 DELETE {{baseUrl}}/hikes/000000000000000000000000 HTTP/1.1
+
+
+// Auth testing
+
+### Register a user
+POST http://localhost:3000/api/v1/auth/register
+Content-Type: application/json
+
+{
+    "name": "Test User",
+    "email": "testuser@example.com",
+    "password": "Password123"
+}
