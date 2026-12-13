@@ -10,6 +10,7 @@ router.get('/', validate(difficultyQuerySchema, 'query'), hikeController.getHike
 router.get('/:id', hikeController.getHikeById);
 router.post('/', validate(createHikeZSchema), hikeController.createHike);
 router.post('/:hikeId/reviews', hikeController.createReview);
+router.put('/:hikeId/reviews/:reviewId', hikeController.updateReview);
 router.put('/:id', validate(updateHikeZSchema), hikeController.updateHike);
 router.delete('/:id', hikeController.deleteHike);
 

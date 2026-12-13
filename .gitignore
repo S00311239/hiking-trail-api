@@ -4,6 +4,7 @@ package-lock.json
 *.log
 *.gz
 *.env
+.DS_Store
 
 # build folder
 

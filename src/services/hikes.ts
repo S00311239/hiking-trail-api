@@ -47,6 +47,34 @@ export class HikeService {
 
       await hike.save();
 
-      return hike;
+      return hike; 
     }
+
+async updateReview(
+    hikeId: string,
+    reviewId: string,
+    reviewData: IReview
+  ): Promise<HydratedDocument<IHike> | null> {
+
+    const hike = await HikeModel.findById(hikeId);
+
+    if (!hike) {
+      return null;
+    }
+
+    const review = hike.reviews.find(
+      (item) => item._id?.toString() === reviewId
+    );
+
+    if (!review) {
+      return null;
+    }
+
+    review.rating = reviewData.rating;
+    review.comment = reviewData.comment;
+
+    await hike.save();
+
+    return hike;
+  }
 }

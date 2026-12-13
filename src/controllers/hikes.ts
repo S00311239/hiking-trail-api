@@ -27,20 +27,20 @@ export class HikeController {
  *       500:
  *         description: Server error
  */
-    getHikes = async (req: Request, res: Response): Promise<void> => {
-        try {
+getHikes = async (req: Request, res: Response): Promise<void> => {
+    try {
 
-            const difficulty = req.query.difficulty as IHike["difficulty"] | undefined;
+        const difficulty = req.query.difficulty as IHike["difficulty"] | undefined;
 
-            const hikes = await hikeService.getAllHikes(difficulty);
+        const hikes = await hikeService.getAllHikes(difficulty);
 
-            res.status(200).json(hikes);
+        res.status(200).json(hikes);
             
-        } catch (error) {
+    } catch (error) {
 
-            res.status(500).json({ message: 'Error fetching hikes', error });
-        }
-    };
+        res.status(500).json({ message: 'Error fetching hikes', error });
+    }
+};
 
    /**
  * @swagger
@@ -139,7 +139,8 @@ export class HikeController {
  *         description: Hike not found
  *       500:
  *         description: Server error
- */    updateHike = async (req: Request, res: Response): Promise<void> => {
+ */    
+updateHike = async (req: Request, res: Response): Promise<void> => {
         try {
             const id = Array.isArray(req.params.id) ? req.params.id[0] : req.params.id;
             const updatedHike = await hikeService.updateHike(id, req.body);
@@ -192,6 +193,23 @@ export class HikeController {
         }
     };
 
+    createReview = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const hikeId = String(req.params.hikeId);
+
+            const review = await hikeService.createReview(hikeId, req.body);
+
+            if (!review) {
+                res.status(404).json({ message: 'Hike not found' });
+                return;
+            }
+
+            res.status(201).json(review);
+
+        } catch (error) {
+            res.status(500).json({ message: 'Error creating review', error });
+        }
+    };
 /**
  * @swagger
  * /hikes/{hikeId}/reviews:
@@ -221,21 +239,26 @@ export class HikeController {
  *       500:
  *         description: Server error
  */
-createReview = async (req: Request, res: Response): Promise<void> => {
-    try {
-        const hikeId = String(req.params.hikeId);
+    updateReview = async (req: Request, res: Response): Promise<void> => {
+        try {
+            const hikeId = String(req.params.hikeId);
+            const reviewId = String(req.params.reviewId);
 
-        const review = await hikeService.createReview(hikeId, req.body);
+            const review = await hikeService.updateReview(
+                hikeId,
+                reviewId,
+                req.body
+            );
 
-        if (!review) {
-            res.status(404).json({ message: 'Hike not found' });
-            return;
+            if (!review) {
+                res.status(404).json({ message: 'Hike or review not found' });
+                return;
+            }
+
+            res.status(200).json(review);
+
+        } catch (error) {
+            res.status(500).json({ message: 'Error updating review', error });
         }
-
-        res.status(201).json(review);
-
-    } catch (error) {
-        res.status(500).json({ message: 'Error creating review', error });
-    }
-};
+    };
 }

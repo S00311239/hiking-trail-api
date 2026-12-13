@@ -1,4 +1,4 @@
-import { Schema } from 'mongoose';
+import { Schema, Types } from 'mongoose';
 import { z } from 'zod';
 
 
@@ -28,6 +28,7 @@ import { z } from 'zod';
  *           readOnly: true
  */
 export interface IReview {
+    _id?: Types.ObjectId;
     rating: number;
     comment: string;
 }
